@@ -48,6 +48,15 @@ const server = new SMTPServer({
   }
 });
 
+// Connection errors arrive here too: without a listener Node would exit
+server.on('error', (err) => {
+  if (err.syscall === 'listen') {
+    log(`Cannot listen on port ${PORT}: ${err.message}`);
+    process.exit(1);
+  }
+  log(`Connection error: ${err.message}`);
+});
+
 export const startSmtpServer = () => {
   server.listen(PORT, () => {
     log(`Server listening on port ${PORT}`);
