@@ -1,3 +1,6 @@
 node_modules
 .env
 data/
+test.txt
+scripts/read-and-send.js
+scripts/send-test-email.js
